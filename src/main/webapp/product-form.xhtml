@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<ui:composition template="layout-template.xhtml">
+    <ui:define name="title">Thêm / Sửa Sản phẩm</ui:define>
+    <ui:define name="content">
+        <div class="form-panel">
+            <h1>Thêm / Sửa Sản phẩm</h1>
+            <h:messages globalOnly="true" styleClass="global-message" />
+            <h:form>
+                <div class="form-group"><label for="name">Tên sản phẩm:</label><h:inputText id="name" value="#{productBean.current.name}" required="true" requiredMessage="Tên sản phẩm không được để trống" /><h:message for="name" styleClass="error" /></div>
+                <div class="form-group"><label for="price">Giá:</label><h:inputText id="price" value="#{productBean.current.price}" required="true" requiredMessage="Giá không được để trống"><f:convertNumber /></h:inputText><h:message for="price" styleClass="error" /></div>
+                <div class="form-group"><label for="quantity">Số lượng:</label><h:inputText id="quantity" value="#{productBean.current.quantity}" required="true" requiredMessage="Số lượng không được để trống"><f:convertNumber integerOnly="true" /></h:inputText><h:message for="quantity" styleClass="error" /></div>
+                <div class="form-group"><label for="description">Mô tả:</label><h:inputTextarea id="description" value="#{productBean.current.description}" rows="4" /><h:message for="description" styleClass="error" /></div>
+                <div class="form-actions"><h:commandButton value="Lưu" action="#{productBean.save}" styleClass="save-button" /><h:link outcome="product-list.xhtml" value="Quay lại danh sách" styleClass="back-button" /></div>
+            </h:form>
+        </div>
+        <style>
+            .form-panel { background:#fff; border-radius:10px; box-shadow:0 4px 16px rgba(38,50,56,.12); margin:10px auto; max-width:720px; padding:28px 32px; }.form-panel h1 { color:#263238; margin-bottom:22px; }.form-group { margin:0 0 17px; }.form-group label { color:#37474f; display:block; font-weight:bold; margin-bottom:6px; }.form-group input,.form-group textarea { border:1px solid #c5d0d5; border-radius:6px; box-sizing:border-box; padding:10px 12px; width:100%; }.form-group textarea { resize:vertical; }.error { color:#c62828; display:block; font-size:12px; margin-top:4px; }.global-message { color:#c62828; display:block; margin-bottom:12px; }.form-actions { display:flex; gap:10px; margin-top:24px; }.save-button,.cancel-button { border:0; border-radius:6px; color:#fff; cursor:pointer; font-weight:bold; padding:10px 18px; }.save-button { background:#2e7d32; }.cancel-button { background:#607078; }
+        </style>
+    </ui:define>
+</ui:composition>
+</html>

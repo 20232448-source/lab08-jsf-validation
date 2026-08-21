@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<ui:composition template="layout-template.xhtml">
+    <ui:define name="title">Trang chủ - Lab 8 JSF</ui:define>
+    <ui:define name="content">
+        <div class="dashboard dashboard-shell">
+            <div class="dashboard-intro">
+                <h2>Chào mừng đến Lab 8 - JSF Validation</h2>
+                <p>Hệ thống quản lý Sinh viên, Sách và Sản phẩm</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card student-card">
+                    <div class="card-icon" aria-hidden="true">&#128101;</div>
+                    <h3>Sinh viên</h3>
+                    <p>Quản lý thông tin sinh viên</p>
+                    <div class="card-actions">
+                        <h:link outcome="sinhvien-form.xhtml" value="Thêm mới" styleClass="action-button action-button-primary" />
+                        <h:link outcome="sinhvien-list.xhtml" value="Danh sách" styleClass="action-button action-button-secondary" />
+                    </div>
+                </div>
+
+                <div class="dashboard-card book-card">
+                    <div class="card-icon" aria-hidden="true">&#128218;</div>
+                    <h3>Sách</h3>
+                    <p>Quản lý kho sách</p>
+                    <div class="card-actions">
+                        <h:link outcome="sach-form.xhtml" value="Thêm mới" styleClass="action-button action-button-primary" />
+                        <h:link outcome="sach-list.xhtml" value="Danh sách" styleClass="action-button action-button-secondary" />
+                    </div>
+                </div>
+
+                <div class="dashboard-card product-card">
+                    <div class="card-icon" aria-hidden="true">&#128722;</div>
+                    <h3>Sản phẩm</h3>
+                    <p>Quản lý sản phẩm</p>
+                    <div class="card-actions">
+                        <h:link outcome="product-form.xhtml" value="Thêm mới" styleClass="action-button action-button-primary" />
+                        <h:link outcome="product-list.xhtml" value="Danh sách" styleClass="action-button action-button-secondary" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .dashboard { padding: 32px 20px 48px; }
+            .dashboard-intro { text-align: center; margin-bottom: 34px; }
+            .dashboard-intro h2 { color: #263238; font-size: 28px; margin-bottom: 10px; }
+            .dashboard-intro p { color: #607078; font-size: 16px; }
+            .dashboard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+            .dashboard-card { min-height: 280px; padding: 28px 22px 24px; border-top: 4px solid; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(38, 50, 56, 0.12); display: flex; flex-direction: column; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+            .dashboard-card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(38, 50, 56, 0.18); }
+            .student-card { border-top-color: #2e7d32; }
+            .book-card { border-top-color: #1565c0; }
+            .product-card { border-top-color: #ef6c00; }
+            .card-icon { font-size: 38px; line-height: 1; margin-bottom: 18px; }
+            .dashboard-card h3 { color: #263238; font-size: 21px; margin-bottom: 10px; }
+            .dashboard-card p { color: #607078; font-size: 14px; line-height: 1.5; margin: 0; }
+            .card-actions { display: flex; justify-content: center; gap: 10px; margin-top: auto; padding-top: 26px; flex-wrap: wrap; }
+            .action-button { border-radius: 6px; color: #fff !important; display: inline-block; font-size: 13px; font-weight: bold; padding: 10px 14px; text-decoration: none !important; transition: filter 0.2s ease, transform 0.2s ease; }
+            .action-button:hover { color: #fff !important; filter: brightness(0.92); transform: translateY(-1px); }
+            .action-button-primary { background: #2e7d32; }
+            .action-button-secondary { background: #1565c0; }
+            @media (max-width: 800px) { .dashboard-grid { grid-template-columns: 1fr; } .dashboard-card { min-height: 220px; } }
+        </style>
+    </ui:define>
+</ui:composition>
+</html>

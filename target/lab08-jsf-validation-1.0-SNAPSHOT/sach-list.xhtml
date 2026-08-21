@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://xmlns.jcp.org/jsf/html" xmlns:f="http://xmlns.jcp.org/jsf/core" xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<ui:composition template="layout-template.xhtml">
+    <ui:define name="title">Danh sách Sách</ui:define>
+    <ui:define name="content">
+        <div class="page-heading"><h1>Danh sách Sách</h1><h:link outcome="sach-form.xhtml" value="+ Thêm mới" styleClass="create-button" /></div>
+        <h:messages globalOnly="true" style="color:green" />
+        <div class="search-box"><h:form><h:inputText value="#{sachBean.keyword}" styleClass="search-input" /><h:commandButton value="Tìm kiếm" action="#{sachBean.getAll}" styleClass="search-button" /><h:commandButton value="Xóa tìm kiếm" action="#{sachBean.clearSearch}" immediate="true" styleClass="clear-button" /></h:form></div>
+        <h:form>
+            <h:dataTable value="#{sachBean.all}" var="s" styleClass="data-table">
+                <h:column><f:facet name="header">ID</f:facet>#{s.id}</h:column>
+                <h:column><f:facet name="header">Tên sách</f:facet>#{s.tenSach}</h:column>
+                <h:column><f:facet name="header">Tác giả</f:facet>#{s.tacGia}</h:column>
+                <h:column><f:facet name="header">Năm XB</f:facet>#{s.namXuatBan}</h:column>
+                <h:column><f:facet name="header">NXB</f:facet>#{s.nhaXuatBan}</h:column>
+                <h:column><f:facet name="header">Giá</f:facet>#{s.gia}</h:column>
+                <h:column><f:facet name="header">Hành động</f:facet><h:commandLink value="Sửa" action="#{sachBean.edit(s)}" styleClass="edit-button" /><h:commandLink value="Xóa" onclick="return confirm('Xóa?');" styleClass="delete-button"><f:ajax listener="#{sachBean.delete(s)}" render="@form" /></h:commandLink></h:column>
+            </h:dataTable>
+        </h:form>
+        <style>
+            .page-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }.page-heading h1 { color:#263238; }
+            .create-button,.search-button,.clear-button,.edit-button,.delete-button { border-radius:6px; color:#fff !important; cursor:pointer; display:inline-block; font-size:13px; font-weight:bold; padding:9px 14px; text-decoration:none !important; }.create-button { background:#2e7d32; }
+            .search-box { background:#fff; border:1px solid #d6dee2; border-radius:8px; margin:0 auto 20px; max-width:720px; padding:12px; }.search-box form { display:flex; gap:8px; }.search-input { border:1px solid #c5d0d5; border-radius:6px; flex:1; min-width:0; padding:9px 12px; }.search-button { background:#1565c0; border:0; }.clear-button { background:#607078; border:0; }.data-table { border-collapse:collapse; margin:0 auto; max-width:1200px; width:100%; }.data-table th,.data-table td { border:1px solid #d8e0e3; padding:12px 14px; text-align:left; }.data-table th { background:#4CAF50; color:#fff; }.data-table tr:nth-child(even) { background:#f2f2f2; }.edit-button { background:#f0a202; margin-right:6px; }.delete-button { background:#c62828; }.create-button:hover,.search-button:hover,.clear-button:hover,.edit-button:hover,.delete-button:hover { color:#fff !important; filter:brightness(.92); } @media (max-width:640px) { .page-heading,.search-box form { align-items:stretch; flex-direction:column; }.create-button { text-align:center; } }
+        </style>
+    </ui:define>
+</ui:composition>
+</html>
